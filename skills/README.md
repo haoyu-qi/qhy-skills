@@ -4,7 +4,7 @@
 
 ## 当前技能
 
-- `qhy-card`：HTML 视觉卡片生成
+- `qhy-card`：HTML 视觉卡片生成与固定比例 PNG 导出
 - `qhy-photo`：照片编辑、纸刊海报、实景拼贴与场景蒸馏
 - `qhy-picture`：彩色手绘动画风格的 16:9 中文正文配图
 - `qhy-ppt`：演示文稿结构与逐页表达

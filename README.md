@@ -10,7 +10,7 @@
 
 | 类别 | Skill | 适合处理 | 主要交付物 |
 |---|---|---|---|
-| 视觉内容 | [`qhy-card`](skills/qhy-card/SKILL.md) | 将复杂内容整理成信息图、海报页、结构白板或周报看板 | 单文件 HTML，可选 JSON 草稿 |
+| 视觉内容 | [`qhy-card`](skills/qhy-card/SKILL.md) | 将复杂内容整理成信息图、海报页、结构白板或周报看板 | 单文件 HTML，可选固定比例 PNG 或 JSON 草稿 |
 | 视觉内容 | [`qhy-ppt`](skills/qhy-ppt/SKILL.md) | 制作中文汇报、提案、培训、发布会和路演演示 | 可横向翻页的单文件 HTML deck |
 | 视觉内容 | [`qhy-image-to-ppt`](skills/qhy-image-to-ppt/SKILL.md) | 将截图、架构图和信息图分层还原，支持多图合并、长图拆页和指定页更新 | 单页或多页可编辑 PPTX |
 | 视觉内容 | [`qhy-photo`](skills/qhy-photo/SKILL.md) | 将照片或场景编辑为纸刊海报、实景拼贴、抽象记忆面板或场景蒸馏插画 | 图片作品或可复用生图提示词 |
@@ -61,6 +61,7 @@ cp -R ~/.codex/qhy-skills/skills/qhy-* ~/.codex/skills/
 
 ```text
 请用 qhy-card 把下面的版本更新整理成一张中文信息图，输出单文件 HTML。
+请用 qhy-card 把下面的内容做成 3:4 杂志风信息卡，交付 HTML 和 PNG。
 ```
 
 ```text

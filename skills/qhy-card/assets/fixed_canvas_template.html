@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2eb;
+      --ink: #25261f;
+      --accent: #475b48;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: {{WIDTH}}px;
+      margin-inline: auto;
+      padding: clamp(24px, 4vw, 72px);
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: {{WIDTH}}px) {
+      .card { min-height: {{HEIGHT}}px; }
+    }
+
+    .hero { padding-block: .8em; border-top: .16em solid var(--accent); }
+    h1 {
+      margin: 0;
+      font: 750 clamp(36px, 5vw, 108px)/1.14 "Songti SC", "Noto Serif CJK SC", serif;
+      text-wrap: balance;
+    }
+    .deck { max-width: 36em; font-size: clamp(18px, 2.5vw, 42px); line-height: 1.5; }
+
+    .body {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: clamp(24px, 4vw, 72px);
+      align-items: start;
+      font-size: clamp(18px, 2vw, 34px);
+      line-height: 1.55;
+    }
+
+    .primary { padding: 1em; background: #e6e9df; }
+    .support { border-top: .12em solid var(--accent); padding-top: .6em; }
+    h2 { margin: 0 0 .5em; font-size: 1.25em; line-height: 1.25; }
+    .body p { margin: 0; }
+    footer { margin-top: 1.5em; font-size: clamp(14px, 1.3vw, 24px); line-height: 1.5; }
+
+    @media (max-width: 768px) {
+      .card { min-height: auto; }
+      .body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="hero">
+      <h1>{{TITLE}}</h1>
+      <p class="deck">{{DECK}}</p>
+    </header>
+    <div class="body">
+      <section class="primary">
+        <h2>{{PRIMARY_TITLE}}</h2>
+        <p>{{PRIMARY_BODY}}</p>
+      </section>
+      <section class="support">
+        <h2>{{SUPPORT_TITLE}}</h2>
+        <p>{{SUPPORT_BODY}}</p>
+      </section>
+    </div>
+    <footer>{{SOURCE}}</footer>
+  </main>
+</body>
+</html>

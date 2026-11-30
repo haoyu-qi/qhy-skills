@@ -18,13 +18,9 @@
 
 ## 字体系统
 
-### 字体引入
+### 本地字体栈
 
-```html
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-```
-
-> **无网络时备用方案**：使用 `font-family: 'Georgia', 'Noto Serif SC', SimSun, serif`
+标题可用 `"Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif`。正文可用 `"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`。选择当前环境可用的字体，在浏览器预览和 PNG 中核对字形与换行。
 
 ### 字号规范
 
