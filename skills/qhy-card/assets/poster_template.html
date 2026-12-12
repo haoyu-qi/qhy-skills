@@ -21,38 +21,47 @@
     body { font-family: var(--font-sans); }
 
     .poster {
-      min-height: 100vh;
-      position: relative;
-      padding: 40px 28px;
-      overflow: hidden;
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:clamp(20px,4vw,72px);
+      padding:clamp(24px,8vw,144px);
+      overflow-wrap:anywhere;
+      background:
+        radial-gradient(circle at 82% 96%,transparent 0 23vw,#1d3540 23.1vw 23.25vw,transparent 23.3vw),
+        linear-gradient(140deg,#101c29,#162e3b 65%,#263b42);
     }
-
-    .poster::before,
-    .poster::after {
-      content: "";
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(16px);
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
     .poster::before {
-      width: 420px;
-      height: 420px;
-      top: -120px;
-      right: -100px;
-      background: radial-gradient(circle, rgba(197, 95, 52, 0.8), transparent 68%);
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:repeating-radial-gradient(circle at 82% 96%,transparent 0 1.42vw,#f5ca8840 1.45vw 1.52vw,transparent 1.55vw 1.66vw);
+      mask-image:radial-gradient(circle at 82% 96%,#111 0 15vw,transparent 30vw);
     }
-
     .poster::after {
-      width: 300px;
-      height: 300px;
-      bottom: -80px;
-      left: -70px;
-      background: radial-gradient(circle, rgba(255, 236, 204, 0.22), transparent 72%);
+      content:"";
+      position:absolute;
+      inset:7% 10% auto auto;
+      width:clamp(44px,8vw,138px);
+      aspect-ratio:1;
+      border-radius:50%;
+      background:linear-gradient(#ffdf97,#ec8554);
+      pointer-events:none;
     }
-
+    .poster > *{position:relative;z-index:1}
+    .poster header{margin-bottom:auto;max-width:75%;color:#ffce95;letter-spacing:.16em;font-size:clamp(14px,1.7vw,32px)}
+    .poster h1{margin:0;max-width:11em;font:900 clamp(44px,9vw,170px)/1.16 var(--font-display);text-wrap:balance}
+    .poster em{color:#ffce95;font-style:normal}
+    .poster p{margin:0;max-width:24em;font-size:clamp(18px,2.3vw,44px);line-height:1.65;color:#e4e8e7}
+    .poster footer{margin-top:auto;font-size:clamp(15px,1.6vw,32px);letter-spacing:.035em;line-height:1.6}
+    @media(max-width:768px){
+      .poster{min-height:100svh;padding-block:10vw;gap:7vw}
+      .poster::before{opacity:.65}
+      .poster footer{max-width:72%}
+    }
     {{CUSTOM_CSS}}
   </style>
 </head>

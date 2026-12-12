@@ -19,18 +19,17 @@
 
 同一份内容切换比例时，先调整阅读路径、主次和模块跨度。遇到容量不足，先合并相关点和重复信息，再在允许的范围内压缩或拆卡。保留关键数字、单位、来源和限定语。文案较少时，可以让一句判断或一个数字撑起版面。
 
-## 可离线打开的画布
+## 画布与验收
 
-使用 [画布骨架](../assets/fixed_canvas_template.html) 起稿。将宽高替换为所选比例的像素值，将模块和字号调整到内容所需。样式与必要资源嵌入 HTML，使用本地中西文字体回退。窄屏预览时让卡片回到自然高度和可读的单列流。画布设计尺寸用于截图，手机预览可以滚动。
+通用骨架见 [固定画布](../assets/fixed_canvas_template.html)。也可直接调整专用骨架，文学模板预设 9:16。宽高按表匹配，预留正文、图注、插画和安全边距。窄屏改为单列自然高度，允许纵向滚动。不要把整张桌面稿等比缩成手机正文。
 
-## 导出与验收
+从技能根目录执行，使用 Python 3 和本机 Chrome 或 Chromium。可设置 CHROME_BIN。只处理可信的自包含 HTML，脚本会在临时目录打开副本，不能依赖相对路径。
 
 ```bash
-python3 scripts/capture-card.py card.html card.png 3:4
+bash scripts/quality-check.sh card.html
+python3 scripts/capture-card.py card.html card.png 9:16 --mobile
 ```
 
-脚本使用 Python 3 和本机 Chrome 或 Chromium。通过 `CHROME_BIN` 可以指定浏览器可执行文件。脚本按预设尺寸打开本地 HTML，并在 PNG 的实际宽高匹配后写入目标文件。用户只要 HTML 时，交付 HTML 即可。
+--mobile 额外生成 card.mobile.png，宽 390px、高 2200px，较长页面只显示前段。检查时区分预览窗口底部留白和卡片自身空白。固定画幅检查整页宽高，手机只检查整页宽度，两者均检查常见容器内部溢出。出现错误时先看报出的尺寸和元素，确认有无故意出血的装饰，再改行长、空白、信息层次或插画占比。不要用隐藏正文来通过检查。
 
-打开最终 PNG 检查标题、正文和来源是否完整，标题换行和主次是否清楚，边缘是否裁切，彩色模块中是否有明显空洞。同时检查 HTML 的窄屏阅读效果。有问题时优先调整构图或分配空间，避免用简单缩放或裁切解决版式问题。
-
-比例分档与内容容量方法源自 [shaom/infocard-skills](https://github.com/shaom/infocard-skills/tree/e1121078dc305e62316221c4bc8a445a9ea14cc5/skills/editorial-card-screenshot)。[MIT 许可声明](infocard-skills-LICENSE.txt)。
+静态检查覆盖常见资源声明，不验证动态网络请求。尺寸检查不能识别所有遮挡、字体缺失或孤字。实际打开 PNG 和窄屏预览，核对标题、数字、末句、署名和图文边缘。中文字体在不同设备上可能换行不同。

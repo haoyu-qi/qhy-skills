@@ -2,8 +2,11 @@
 """Capture a local qhy-card HTML file as a ratio-specific PNG."""
 
 import argparse
+import html
 import os
 from pathlib import Path
+import re
+from urllib.parse import unquote
 import shutil
 import struct
 import subprocess
@@ -41,13 +44,24 @@ def find_chrome():
     raise ValueError("Chrome or Chromium was not found. Set CHROME_BIN to its executable.")
 
 
-def capture(source, output, size):
+def capture(source, output, size, mobile=False):
     browser = find_chrome()
     width, height = size
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".qhy-card-", dir=output.parent) as directory:
         work = Path(directory)
         screenshot = work / "capture.png"
+        page = work / "preview.html"
+        probe = Path(__file__).with_name("layout-probe.js").read_text(encoding="utf-8")
+        marker = f' id="qhy-probe" data-height="{0 if mobile else height}"'
+        # Chrome can clamp narrow windows or reserve space for browser controls.
+        # The frame keeps media queries and viewport units at the PNG dimensions.
+        content = html.escape(source.read_text(encoding="utf-8-sig"), quote=True)
+        page.write_text(
+            f'<!doctype html><meta charset="utf-8"><body style="margin:0">'
+            f'<iframe style="border:0;display:block" width="{width}" height="{height}" '
+            f'srcdoc="{content}"></iframe><script{marker}>{probe}</script>',
+            encoding="utf-8")
         result = subprocess.run(
             [
                 browser,
@@ -59,7 +73,9 @@ def capture(source, output, size):
                 "--force-device-scale-factor=1",
                 f"--window-size={width},{height}",
                 f"--screenshot={screenshot}",
-                source.as_uri(),
+                "--dump-dom",
+                "--virtual-time-budget=1500",
+                page.as_uri(),
             ],
             capture_output=True,
             text=True,
@@ -67,9 +83,14 @@ def capture(source, output, size):
             timeout=60,
         )
         if result.returncode or not screenshot.is_file():
-            detail = result.stderr.strip() or result.stdout.strip()
+            detail = result.stderr.strip()[:500]
             raise ValueError(f"Chrome did not produce a screenshot (exit {result.returncode}). {detail}")
 
+        match = re.search(r'<html[^>]* data-qhy-result="([^"]+)"', result.stdout, re.I)
+        if not match:
+            raise ValueError("Layout probe did not finish. Check scripts or CSP.")
+        if match[1] != "OK":
+            raise ValueError(f"{width}px layout: " + unquote(match[1]))
         with screenshot.open("rb") as image:
             header = image.read(24)
         if len(header) != 24 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
@@ -85,6 +106,8 @@ def main():
     parser.add_argument("input", type=Path, help="Local HTML file")
     parser.add_argument("output", type=Path, help="Destination PNG file")
     parser.add_argument("ratio", choices=CANVASES, help="Canvas ratio")
+    parser.add_argument("--mobile", action="store_true",
+                        help="Also save a 390px-wide mobile preview (vertical scrolling allowed)")
     args = parser.parse_args()
 
     source = args.input.resolve()
@@ -95,6 +118,10 @@ def main():
     output = args.output.absolute()
     width, height = CANVASES[args.ratio]
     try:
+        if args.mobile:
+            preview = output.with_name(output.stem + ".mobile.png")
+            capture(source, preview, (390, 2200), mobile=True)
+            print(f"Mobile preview: {preview}")
         capture(source, output, (width, height))
     except subprocess.TimeoutExpired:
         parser.exit(1, "Capture failed: Chrome timed out after 60 seconds.\n")

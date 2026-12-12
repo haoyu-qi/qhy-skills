@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{--paper:#f8f1e2;--ink:#183942;--accent:#ad4029}
+*{box-sizing:border-box}
+body{margin:0;background:#dbd9d1;color:var(--ink)}
+main{margin:auto;max-width:1080px;background:var(--paper);container-type:inline-size;display:flex;flex-direction:column;min-height:min(177.77777vw,1920px)}
+article{padding:7cqw 8cqw 3cqw;font:clamp(16px,3.4cqw,38px)/1.55 "Songti SC","Noto Serif CJK SC",SimSun,serif;line-break:strict;overflow-wrap:anywhere}
+header{font:600 max(13px,2.4cqw) sans-serif;color:var(--accent);letter-spacing:.19em}
+h1{margin:2cqw 0 4cqw;font-size:11cqw;line-height:1.23;letter-spacing:.045em;text-wrap:balance}
+p{margin:0 0 .8em;text-wrap:pretty}
+aside{margin:.75em 0;font-size:1.18em;font-weight:bold;color:var(--accent)}
+footer{font-size:1.13em;font-weight:bold;text-wrap:balance}
+main>svg{width:100%;height:auto;display:block;margin-top:auto;flex:none}
+@media(max-width:768px){article{padding:8vw 6vw 4vw}article br.wide{display:none}p{line-height:1.75}}
+main{line-break:strict}
+article{font-kerning:normal}
+article p:last-child{margin-bottom:0}
+header:empty,footer:empty,aside:empty{display:none}
+aside,footer{ text-wrap:pretty }
+main>svg{color:var(--ink)}
+@media(max-width:768px){
+  main{min-height:auto}
+  article{line-height:1.78}
+  h1{font-size:clamp(33px,10vw,68px);margin:4vw 0 6vw}
+  aside,footer{line-height:1.65;margin-block:1em}
+  article footer{margin-bottom:0}
+}
+    </style>
+</head>
+<body>
+<main>
+<article>
+<header>{{KICKER}}</header>
+<h1>{{TITLE}}</h1>
+{{OPENING}}
+<aside>{{TURN}}</aside>
+{{BODY}}
+<footer>{{ENDING}}</footer>
+</article>
+<svg viewBox="0 0 1080 360" aria-hidden="true">
+<circle cx="814" cy="125" r="93" fill="var(--sun,#d65a3b)"/>
+<path fill="var(--mist,#a6b7ad)" d="M0 130L163 84 235 104 338 93 476 141 594 154 680 148 809 178 920 145 1080 116V360H0Z"/>
+<path fill="var(--ridge,#52777a)" d="M0 88L174 125 251 157 373 165 475 203 0 245ZM1080 127L970 157 905 162 781 206 1080 190Z"/>
+<path fill="var(--paper)" d="M0 196Q558 224 1080 186V360H0Z"/>
+<path fill="var(--ink)" d="M0 164Q144 181 339 235L68 244Q325 254 571 360H0ZM1080 215L765 241 984 248 633 305 1080 285Z"/>
+<path stroke="#809996" stroke-width="2" d="M416 230h175m22 0h77m-351 24h95m32 42h142m-30 24h211m-51 14h278"/>
+<path fill="var(--ink)" d="M507 261q48 7 110 -2l-18 11h-73Zm55 -4v-71l-40 71Zm5 -54 25 49h-25Z"/>
+<path fill="none" stroke="var(--ink)" stroke-width="4" d="M374 54q20 2 31 14 9 -17 32 -22m16 -17q14 1 21 11 8 -13 22 -16"/>
+</svg>
+</main>
+</body>
+</html>

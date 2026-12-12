@@ -1,207 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{TITLE}}</title>
   <style>
-    :root {
-      --page-width: 500px;
-      --page-padding: 14px;
-      --radius-xl: 26px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+    *{box-sizing:border-box}
+    body{margin:0;background:#edf1f5;color:#142338;font:16px/1.72 "PingFang SC","Microsoft YaHei",sans-serif;--a:#295be0;--p:#e4edff;--t:#f2f6ff}
+    main{max-width:500px;margin:auto;background:white}
+    header{text-align:center;position:relative;background:linear-gradient(180deg,var(--p),#fff);padding:29px 0 38px}
+    header>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--a)}
+    header>*:not(svg){position:relative}
+    .issue{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:650;letter-spacing:2px;color:var(--a)}
+    .issue:before,.issue:after{content:"";width:24px;height:1px;background:currentColor}
+    h1{font-size:36px;line-height:1.3;letter-spacing:-1px;margin:10px 0 7px}
+    time{font:500 14px Arial;letter-spacing:1px;color:#465971}
+    aside{margin:8px 24px 0;padding:18px 20px 19px;background:var(--t);border-radius:16px;color:#35465d;font-size:15.5px}
+    strong{display:block;color:var(--a);font-size:19px;line-height:1.5;margin-bottom:7px;letter-spacing:-.4px;text-wrap:balance}
+    section{margin:28px 28px 0}
+    h2{display:flex;align-items:center;gap:11px;font-size:22px;margin:0 0 15px;line-height:1.5}
+    h2:after{content:"";flex:1;background:#dde4ec;height:1px;margin-left:4px}
+    em{font:bold 17px Arial;color:var(--a);border-bottom:3px solid;padding-bottom:2px}
+    article{color:#3d4f64;overflow-wrap:anywhere;text-wrap:pretty}
+    article+article{margin-top:16px}
+    b{display:block;color:#142338;font-size:17px;margin-bottom:2px}
+    p{margin:5px 0 0}
+    .risk{--a:#c74d2e;background:#fff6ef;margin:26px 20px 0;padding:19px 19px 21px;border-radius:16px}
+    .risk h2:after{background:#efdcd1}
+    .risk article{color:#544640}
+    .risk b,.next b{display:inline;font-size:16px;margin-right:9px;color:#963c23}
+    .risk article+article,.next article+article{margin-top:12px}
+    .next b{color:var(--a)}
+    .next article{border-left:3px solid var(--p);padding-left:12px}
+    footer{margin:26px 26px 0;border-top:1px solid #dde4ec;padding:17px 0 23px;display:flex;justify-content:space-between;gap:8px;color:#68788d;font-size:12px}footer span:last-child{white-space:nowrap}
+    @media(max-width:768px){main{width:100%}}
+    @media(max-width:455px){section{margin-inline:20px}aside,.risk{margin-inline:14px;padding:16px}h1{font-size:30px}footer{margin-inline:20px}header{padding:24px 0 34px}strong{font-size:18px}}
 
-      --brand-blue: #4b7bff;
-      --brand-green: #31a36a;
-      --brand-orange: #f29a38;
-      --brand-red: #ee6b60;
-      --brand-purple: #a06bff;
-
-      --bg-page: #f5f7fb;
-      --bg-shell: #ffffff;
-      --bg-summary: #eef4ff;
-      --bg-work: #eef9f2;
-      --bg-plan: #fff5e9;
-      --bg-issue: #f6eeff;
-      --bg-risk: #fff0f0;
-      --bg-mini: rgba(255,255,255,0.78);
-
-      --text-main: #273142;
-      --text-sub: #5e6a7d;
-      --text-light: #8e98a8;
-      --line-soft: rgba(39,49,66,0.08);
-      --shadow: 0 12px 32px rgba(39,49,66,0.06);
-      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    body[data-theme="jade"]{--a:#007b69;--p:#def8ef;--t:#effaf6}
+    .wave-jade,body[data-theme="jade"] .wave-blue{display:none}
+    body[data-theme="jade"] .wave-jade{display:block}
+    main{counter-reset:chapter;overflow-wrap:anywhere}
+    section{counter-increment:chapter}
+    h2 em::before{content:counter(chapter,decimal-leading-zero)}
+    h1{padding-inline:12px;text-wrap:balance}
+    header>svg{pointer-events:none}
+    .report-shell{font-variant-numeric:tabular-nums;line-break:strict}
+    .report-shell header{padding-inline:16px}
+    .issue{letter-spacing:.1em}
+    h1{font-size:clamp(27px,7.8vw,36px);letter-spacing:0}
+    aside{font-size:16px;border-radius:10px;border-inline-start:3px solid var(--a)}
+    .risk{border-radius:10px}
+    section:not(.risk,.next) article+article{border-top:1px solid #e4eaf0;padding-top:14px}
+    .report-shell article span{line-height:1.75}
+    .next article{border-inline-start-color:var(--a)}
+    footer{flex-wrap:wrap;font-size:13px;color:#506079}
+    footer span:last-child{white-space:normal}
+    @media(max-width:360px){
+      .issue{font-size:12px}
+      h2{font-size:20px}
+      .risk b,.next b{display:block}
     }
-
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: linear-gradient(180deg, #f7f9fc 0%, var(--bg-page) 100%);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-    }
-
-    body {
-      padding: 16px 10px 28px;
-    }
-
-    .report-shell {
-      max-width: var(--page-width);
-      margin: 0 auto;
-      background: var(--bg-shell);
-      border-radius: var(--radius-xl);
-      padding: 18px 14px 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.9);
-    }
-
-    .report-header {
-      text-align: center;
-      padding: 4px 8px 6px;
-    }
-
-    .report-header h1 {
-      margin: 0;
-      font-size: 26px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .report-header .period {
-      margin-top: 6px;
-      color: var(--text-light);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .tags {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(75,123,255,0.10);
-      color: var(--brand-blue);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .section-card {
-      margin-top: 14px;
-      padding: 16px 14px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-soft);
-    }
-
-    .summary-card { background: var(--bg-summary); }
-    .work-card { background: var(--bg-work); }
-    .plan-card { background: var(--bg-plan); }
-    .issue-card { background: var(--bg-issue); }
-    .risk-card { background: var(--bg-risk); }
-
-    .section-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .section-card p,
-    .section-card blockquote,
-    .section-card li {
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .section-card p,
-    .section-card ul,
-    .section-card blockquote {
-      margin: 0;
-    }
-
-    .bullet-list {
-      padding-left: 18px;
-      color: var(--text-main);
-    }
-
-    .bullet-list li + li {
-      margin-top: 6px;
-    }
-
-    blockquote {
-      margin-top: 10px;
-      padding-left: 10px;
-      border-left: 3px solid rgba(75,123,255,0.45);
-      color: var(--brand-blue);
-      font-weight: 600;
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .mini-card {
-      padding: 10px 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-mini);
-      border: 1px solid rgba(255,255,255,0.64);
-    }
-
-    .mini-card h3,
-    .plan-group h3 {
-      margin: 0 0 6px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .mini-card p,
-    .plan-group p {
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--text-sub);
-    }
-
-    .plan-group + .plan-group {
-      margin-top: 10px;
-    }
-
-    .report-footer {
-      text-align: center;
-      margin-top: 16px;
-      color: var(--text-light);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
     {{CUSTOM_CSS}}
-
-    @media (max-width: 768px) {
-      body { padding: 10px 8px 22px; }
-      .report-shell { border-radius: 22px; }
-      .report-header h1 { font-size: 24px; }
-    }
   </style>
 </head>
-<body>
+<body data-theme="blue">
   <main class="report-shell">
+    <header>
+      <svg class="wave-blue" viewBox="0 0 500 205" preserveAspectRatio="none" aria-hidden="true"><g stroke="currentColor" opacity=".24" stroke-width=".65" fill="none">
+        <path d="M-10 43 C65 83 53 189 187 164 S371 200 414 108 S485 18 531 62"/>
+        <path d="M-10 46.81 C65 80.33 53 187.92 187 164.47 S371 197.78 414 108.86 S485 22.67 531 63.75"/>
+        <path d="M-10 50.61 C65 77.67 53 186.83 187 164.94 S371 195.56 414 109.72 S485 27.33 531 65.5"/>
+        <path d="M-10 54.42 C65 75 53 185.75 187 165.42 S371 193.33 414 110.58 S485 32 531 67.25"/>
+        <path d="M-10 58.22 C65 72.33 53 184.67 187 165.89 S371 191.11 414 111.44 S485 36.67 531 69"/>
+        <path d="M-10 62.03 C65 69.67 53 183.58 187 166.36 S371 188.89 414 112.31 S485 41.33 531 70.75"/>
+        <path d="M-10 65.83 C65 67 53 182.5 187 166.83 S371 186.67 414 113.17 S485 46 531 72.5"/>
+        <path d="M-10 69.64 C65 64.33 53 181.42 187 167.31 S371 184.44 414 114.03 S485 50.67 531 74.25"/>
+        <path d="M-10 73.44 C65 61.67 53 180.33 187 167.78 S371 182.22 414 114.89 S485 55.33 531 76"/>
+        <path d="M-10 77.25 C65 59 53 179.25 187 168.25 S371 180 414 115.75 S485 60 531 77.75"/>
+        <path d="M-10 81.06 C65 56.33 53 178.17 187 168.72 S371 177.78 414 116.61 S485 64.67 531 79.5"/>
+        <path d="M-10 84.86 C65 53.67 53 177.08 187 169.19 S371 175.56 414 117.47 S485 69.33 531 81.25"/>
+        <path d="M-10 88.67 C65 51 53 176 187 169.67 S371 173.33 414 118.33 S485 74 531 83"/>
+        <path d="M-10 92.47 C65 48.33 53 174.92 187 170.14 S371 171.11 414 119.19 S485 78.67 531 84.75"/>
+        <path d="M-10 96.28 C65 45.67 53 173.83 187 170.61 S371 168.89 414 120.06 S485 83.33 531 86.5"/>
+        <path d="M-10 100.08 C65 43 53 172.75 187 171.08 S371 166.67 414 120.92 S485 88 531 88.25"/>
+        <path d="M-10 103.89 C65 40.33 53 171.67 187 171.56 S371 164.44 414 121.78 S485 92.67 531 90"/>
+        <path d="M-10 107.69 C65 37.67 53 170.58 187 172.03 S371 162.22 414 122.64 S485 97.33 531 91.75"/>
+        <path d="M-10 111.5 C65 35 53 169.5 187 172.5 S371 160 414 123.5 S485 102 531 93.5"/>
+        <path d="M-10 115.31 C65 32.33 53 168.42 187 172.97 S371 157.78 414 124.36 S485 106.67 531 95.25"/>
+        <path d="M-10 119.11 C65 29.67 53 167.33 187 173.44 S371 155.56 414 125.22 S485 111.33 531 97"/>
+        <path d="M-10 122.92 C65 27 53 166.25 187 173.92 S371 153.33 414 126.08 S485 116 531 98.75"/>
+        <path d="M-10 126.72 C65 24.33 53 165.17 187 174.39 S371 151.11 414 126.94 S485 120.67 531 100.5"/>
+        <path d="M-10 130.53 C65 21.67 53 164.08 187 174.86 S371 148.89 414 127.81 S485 125.33 531 102.25"/>
+        <path d="M-10 134.33 C65 19 53 163 187 175.33 S371 146.67 414 128.67 S485 130 531 104"/>
+        <path d="M-10 138.14 C65 16.33 53 161.92 187 175.81 S371 144.44 414 129.53 S485 134.67 531 105.75"/>
+        <path d="M-10 141.94 C65 13.67 53 160.83 187 176.28 S371 142.22 414 130.39 S485 139.33 531 107.5"/>
+        <path d="M-10 145.75 C65 11 53 159.75 187 176.75 S371 140 414 131.25 S485 144 531 109.25"/>
+        <path d="M-10 149.56 C65 8.33 53 158.67 187 177.22 S371 137.78 414 132.11 S485 148.67 531 111"/>
+        <path d="M-10 153.36 C65 5.67 53 157.58 187 177.69 S371 135.56 414 132.97 S485 153.33 531 112.75"/>
+        <path d="M-10 157.17 C65 3 53 156.5 187 178.17 S371 133.33 414 133.83 S485 158 531 114.5"/>
+        <path d="M-10 160.97 C65 0.33 53 155.42 187 178.64 S371 131.11 414 134.69 S485 162.67 531 116.25"/>
+        <path d="M-10 164.78 C65 -2.33 53 154.33 187 179.11 S371 128.89 414 135.56 S485 167.33 531 118"/>
+        <path d="M-10 168.58 C65 -5 53 153.25 187 179.58 S371 126.67 414 136.42 S485 172 531 119.75"/>
+        <path d="M-10 172.39 C65 -7.67 53 152.17 187 180.06 S371 124.44 414 137.28 S485 176.67 531 121.5"/>
+        <path d="M-10 176.19 C65 -10.33 53 151.08 187 180.53 S371 122.22 414 138.14 S485 181.33 531 123.25"/>
+        <path d="M-10 180 C65 -13 53 150 187 181 S371 120 414 139 S485 186 531 125"/></g></svg>
+      <svg class="wave-jade" viewBox="0 0 500 205" preserveAspectRatio="none" aria-hidden="true"><g stroke="currentColor" opacity=".24" stroke-width=".65" fill="none">
+        <path d="M-20 54 Q40 15 96 123 T230 157 Q358 208 410 95 T530 65"/>
+        <path d="M-20 57.19 Q40 20.31 96 123.69 T230 157.5 Q358 206 410 96.19 T530 68.61"/>
+        <path d="M-20 60.39 Q40 25.61 96 124.39 T230 158 Q358 204 410 97.39 T530 72.22"/>
+        <path d="M-20 63.58 Q40 30.92 96 125.08 T230 158.5 Q358 202 410 98.58 T530 75.83"/>
+        <path d="M-20 66.78 Q40 36.22 96 125.78 T230 159 Q358 200 410 99.78 T530 79.44"/>
+        <path d="M-20 69.97 Q40 41.53 96 126.47 T230 159.5 Q358 198 410 100.97 T530 83.06"/>
+        <path d="M-20 73.17 Q40 46.83 96 127.17 T230 160 Q358 196 410 102.17 T530 86.67"/>
+        <path d="M-20 76.36 Q40 52.14 96 127.86 T230 160.5 Q358 194 410 103.36 T530 90.28"/>
+        <path d="M-20 79.56 Q40 57.44 96 128.56 T230 161 Q358 192 410 104.56 T530 93.89"/>
+        <path d="M-20 82.75 Q40 62.75 96 129.25 T230 161.5 Q358 190 410 105.75 T530 97.5"/>
+        <path d="M-20 85.94 Q40 68.06 96 129.94 T230 162 Q358 188 410 106.94 T530 101.11"/>
+        <path d="M-20 89.14 Q40 73.36 96 130.64 T230 162.5 Q358 186 410 108.14 T530 104.72"/>
+        <path d="M-20 92.33 Q40 78.67 96 131.33 T230 163 Q358 184 410 109.33 T530 108.33"/>
+        <path d="M-20 95.53 Q40 83.97 96 132.03 T230 163.5 Q358 182 410 110.53 T530 111.94"/>
+        <path d="M-20 98.72 Q40 89.28 96 132.72 T230 164 Q358 180 410 111.72 T530 115.56"/>
+        <path d="M-20 101.92 Q40 94.58 96 133.42 T230 164.5 Q358 178 410 112.92 T530 119.17"/>
+        <path d="M-20 105.11 Q40 99.89 96 134.11 T230 165 Q358 176 410 114.11 T530 122.78"/>
+        <path d="M-20 108.31 Q40 105.19 96 134.81 T230 165.5 Q358 174 410 115.31 T530 126.39"/>
+        <path d="M-20 111.5 Q40 110.5 96 135.5 T230 166 Q358 172 410 116.5 T530 130"/>
+        <path d="M-20 114.69 Q40 115.81 96 136.19 T230 166.5 Q358 170 410 117.69 T530 133.61"/>
+        <path d="M-20 117.89 Q40 121.11 96 136.89 T230 167 Q358 168 410 118.89 T530 137.22"/>
+        <path d="M-20 121.08 Q40 126.42 96 137.58 T230 167.5 Q358 166 410 120.08 T530 140.83"/>
+        <path d="M-20 124.28 Q40 131.72 96 138.28 T230 168 Q358 164 410 121.28 T530 144.44"/>
+        <path d="M-20 127.47 Q40 137.03 96 138.97 T230 168.5 Q358 162 410 122.47 T530 148.06"/>
+        <path d="M-20 130.67 Q40 142.33 96 139.67 T230 169 Q358 160 410 123.67 T530 151.67"/>
+        <path d="M-20 133.86 Q40 147.64 96 140.36 T230 169.5 Q358 158 410 124.86 T530 155.28"/>
+        <path d="M-20 137.06 Q40 152.94 96 141.06 T230 170 Q358 156 410 126.06 T530 158.89"/>
+        <path d="M-20 140.25 Q40 158.25 96 141.75 T230 170.5 Q358 154 410 127.25 T530 162.5"/>
+        <path d="M-20 143.44 Q40 163.56 96 142.44 T230 171 Q358 152 410 128.44 T530 166.11"/>
+        <path d="M-20 146.64 Q40 168.86 96 143.14 T230 171.5 Q358 150 410 129.64 T530 169.72"/>
+        <path d="M-20 149.83 Q40 174.17 96 143.83 T230 172 Q358 148 410 130.83 T530 173.33"/>
+        <path d="M-20 153.03 Q40 179.47 96 144.53 T230 172.5 Q358 146 410 132.03 T530 176.94"/>
+        <path d="M-20 156.22 Q40 184.78 96 145.22 T230 173 Q358 144 410 133.22 T530 180.56"/>
+        <path d="M-20 159.42 Q40 190.08 96 145.92 T230 173.5 Q358 142 410 134.42 T530 184.17"/>
+        <path d="M-20 162.61 Q40 195.39 96 146.61 T230 174 Q358 140 410 135.61 T530 187.78"/>
+        <path d="M-20 165.81 Q40 200.69 96 147.31 T230 174.5 Q358 138 410 136.81 T530 191.39"/>
+        <path d="M-20 169 Q40 206 96 148 T230 175 Q358 136 410 138 T530 195"/></g></svg>
+      <div class="issue">{{ISSUE}}</div>
+      <h1>{{PRODUCT}}</h1>
+      <time>{{PERIOD}}</time>
+    </header>
+    <aside><strong>{{HEADLINE}}</strong>{{SUMMARY}}</aside>
+    <section>
+      <h2><em aria-hidden="true"></em>本周进展</h2>
+      <article><b>{{MODULE}}</b><span>{{PROGRESS}}</span></article>
+    </section>
     {{CONTENT_HTML}}
+    <section class="risk">
+      <h2><em aria-hidden="true"></em>风险与待确认</h2>
+      <article><b>{{RISK_TITLE}}</b><span>{{RISK_DETAIL}}</span></article>
+    </section>
+    <section class="next">
+      <h2><em aria-hidden="true"></em>下周计划</h2>
+      <article><b>{{PLAN_TITLE}}</b><span>{{PLAN_DETAIL}}</span></article>
+    </section>
+    <footer><span>{{SOURCE}}</span><span>{{DATE}}</span></footer>
   </main>
 </body>
 </html>

@@ -60,7 +60,28 @@
       .card { min-height: auto; }
       .body { grid-template-columns: 1fr; }
     }
-  </style>
+  .card{display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(28px,6vmin,96px);font-variant-numeric:tabular-nums}
+    .hero{border-color:var(--accent);padding-top:3vmin}
+    h1{max-width:16em;font-size:clamp(34px,min(7vw,10vh),160px)}
+    .deck{margin:.65em 0 0;color:#495044;text-wrap:pretty}
+    .body{font-size:clamp(17px,2.35vw,48px)}
+    .primary{background:#21493f;color:#fffaf0;padding:1.45em;border-radius:0 2em 0 0}
+    .support{border-color:#bd6a38}
+    footer{margin:0;padding-top:.85em;border-top:1px solid #a4aa9e;color:#545d51}
+    @media(orientation:portrait){
+      .body{grid-template-columns:1fr;gap:5vw;font-size:clamp(17px,3.7vw,64px)}
+      h1{font-size:clamp(36px,9vw,148px)}
+      .deck{font-size:clamp(18px,4vw,72px)}
+      footer{font-size:clamp(14px,2.5vw,42px)}
+    }
+    @media(min-aspect-ratio:2/1) and (min-width:769px){
+      .card{display:grid;grid-template-columns:4fr 5fr;align-content:center;gap:3vh 4vw;padding:4vh 4vw}
+      .body{font-size:3.7vh;gap:2vw}
+      .deck{font-size:4.3vh}
+      .primary{padding:1em}
+      footer{grid-column:1/-1;font-size:3vh}
+    }
+    </style>
 </head>
 <body>
   <main class="card">
