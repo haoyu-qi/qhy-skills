@@ -1,0 +1,4 @@
+interface:
+  display_name: "QHY 差旅报销"
+  short_description: "差旅发票核验、补助精确核算与西玛 210-114 填表对照单"
+  default_prompt: "请用 $qhy-travel-reimbursement 核验这些出差发票与行程单，按规则核算补助与总计，并输出西玛 210-114 差旅报销单对照表。"

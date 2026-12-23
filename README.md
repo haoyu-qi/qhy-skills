@@ -1,12 +1,12 @@
 # qhy-skills
 
-面向 Claude Code 与 Codex 的中文技能集合，覆盖视觉内容、演示文稿、图示、正式文档、文本润色、邮件、表格整理和研发协作。
+面向 Claude Code 与 Codex 的中文技能集合，覆盖视觉内容、演示文稿、图示、正式文档、文本润色、邮件、差旅报销、表格整理和研发协作。
 
 每个 skill 都是独立、可维护的工作单元：`SKILL.md` 定义触发条件与执行规则，`references/` 保存领域规范，`assets/` 提供模板素材，`scripts/` 承担可重复执行的本地工具。
 
 ## 技能总览
 
-当前仓库包含 13 个技能。点击技能名可查看完整规则。
+当前仓库包含 14 个技能。点击技能名可查看完整规则。
 
 | 类别 | Skill | 适合处理 | 主要交付物 |
 |---|---|---|---|
@@ -21,6 +21,7 @@
 | 文本与文档 | [`qhy-humanizer-zh`](skills/qhy-humanizer-zh/SKILL.md) | 在保留作者立场和口吻的前提下，减少中文文本的 AI 写作痕迹 | 自然化改稿与必要的修改说明 |
 | 分析与表达 | [`qhy-analysis`](skills/qhy-analysis/SKILL.md) | 按 QHY 风格拆解选题、成稿、诊断旧稿、策划内容与复盘表现 | 分析蓝图、文章/口播、修订稿、策划与描述性指标 |
 | 沟通协作 | [`qhy-mail`](skills/qhy-mail/SKILL.md) | 起草、润色、回复或转发业务邮件，并生成 HTML 卡片正文 | HTML / 纯文本邮件草稿；确认后发送 |
+| 办公效率 | [`qhy-travel-reimbursement`](skills/qhy-travel-reimbursement/SKILL.md) | 批量解析出差 PDF 发票与行程单、核验抬头税号、精确核算补助与总计 | 核验清单、中文财务大写与西玛 210-114 填表对照 HTML |
 | 研发协作 | [`qhy-bug-xlsx`](skills/qhy-bug-xlsx/SKILL.md) | 清洗禅道导出的 `.xlsx`、`.xls` 或 `.csv` Bug 列表 | 含总览、全部明细、T0 明细的整理表 |
 | 研发协作 | [`qhy-avcon-zentao-iteration`](skills/qhy-avcon-zentao-iteration/SKILL.md) | 按 AVCON/QHY 五阶段模板创建或更新禅道迭代与任务 | 迭代执行、父阶段及需求关联子任务 |
 
@@ -32,7 +33,7 @@
 - 需要标准可编辑图表，选 `qhy-draw`；需要动态讲解，选 `qhy-draw-gif`。
 - 需要从零组织正式文档，选 `qhy-word`；已有文本只想去掉 AI 味，选 `qhy-humanizer-zh`。
 - 需要把选题分析清楚并写成有依据的内容，或把分析、改稿与内容复盘合在一起，选 `qhy-analysis`。
-- 需要处理实际邮件、Bug 表或禅道迭代，分别选 `qhy-mail`、`qhy-bug-xlsx`、`qhy-avcon-zentao-iteration`。
+- 需要处理实际邮件、差旅报销、Bug 表或禅道迭代，分别选 `qhy-mail`、`qhy-travel-reimbursement`、`qhy-bug-xlsx`、`qhy-avcon-zentao-iteration`。
 
 ## 安装
 
@@ -88,6 +89,10 @@ cp -R ~/.codex/qhy-skills/skills/qhy-* ~/.codex/skills/
 请用 qhy-bug-xlsx 整理这份禅道 bug-list，输出总览、全部明细和 T0 明细。
 ```
 
+```text
+请用 qhy-travel-reimbursement 核验这个目录下的出差 PDF 发票与行程单，按公司抬头与补助标准精确核算总计，并输出西玛 210-114 差旅报销单对照表。
+```
+
 多个技能也可以串联使用，例如先用 `qhy-word` 整理内容，再用 `qhy-ppt` 生成汇报 deck，或先用 `qhy-draw` 固化架构，再用 `qhy-draw-gif` 制作动态讲解版。
 
 ```text
@@ -106,6 +111,7 @@ cp -R ~/.codex/qhy-skills/skills/qhy-* ~/.codex/skills/
 | `qhy-bug-xlsx` | 整理脚本需要 Node.js 与仓库指定的表格依赖 |
 | `qhy-analysis` | 分析与写作无需额外运行时；可选候选扫描和本地指标计算使用 Python 3.8+ 标准库 |
 | `qhy-mail` | 实际发送依赖已配置的 `mail-skill` 与邮箱账号；任何发送、回复、转发都必须先人工确认 |
+| `qhy-travel-reimbursement` | 精确核算与对照单生成仅使用 Python 3.9+ 标准库；批量提取 PDF 文本需要本机可用的 `pdftotext`（poppler） |
 | `qhy-avcon-zentao-iteration` | 写入禅道依赖已配置的 ZenTao CLI；认证信息由 CLI 管理 |
 
 ## 仓库结构
@@ -131,6 +137,7 @@ qhy-skills/
     ├── qhy-humanizer-zh/
     ├── qhy-analysis/
     ├── qhy-mail/
+    ├── qhy-travel-reimbursement/
     ├── qhy-bug-xlsx/
     └── qhy-avcon-zentao-iteration/
 ```

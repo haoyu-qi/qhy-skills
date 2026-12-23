@@ -16,6 +16,7 @@
 - `qhy-analysis`：QHY 风格的选题拆解、文章与口播、旧稿诊断、内容策划与表现复盘
 - `qhy-avcon-zentao-iteration`：AVCON/QHY 禅道五阶段迭代执行与任务清单
 - `qhy-mail`：HTML 卡片邮件起草、回复与发送前确认
+- `qhy-travel-reimbursement`：差旅电子发票与行程单核验、补助精确核算及西玛 210-114 填表对照单
 - `qhy-bug-xlsx`：导入禅道 bug-list 并输出 bug 整理表
 
 ## 推荐分工
@@ -32,6 +33,7 @@
 - `qhy-analysis`：适合需要证据、判断框架和自然中文表达的分析、成稿、结构诊断与内容复盘
 - `qhy-avcon-zentao-iteration`：适合月度迭代、版本执行、需求文档到禅道任务的落地
 - `qhy-mail`：适合会议通知、评审邀请、周报月报、发布通知和对外邮件沟通
+- `qhy-travel-reimbursement`：适合出差电子发票/行程单防重计核验、抬头税号检查、半天补助核算与西玛 210-114 报销单填报对照
 - `qhy-bug-xlsx`：适合禅道缺陷导出整理、T0 问题跟踪、发布前 bug 清单复盘
 
 ## 新增技能建议

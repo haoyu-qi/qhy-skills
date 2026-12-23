@@ -1,7 +1,7 @@
 {
   "name": "qhy-skills",
   "displayName": "QHY Skills",
-  "description": "A scalable multi-skill collection covering cards, slide decks, diagrams, documents, and Chinese text polishing",
+  "description": "A scalable multi-skill collection covering cards, slide decks, diagrams, documents, travel reimbursement, and Chinese text polishing",
   "version": "1.0.0",
   "owner": {
     "name": "haoyu-qi",
@@ -22,6 +22,8 @@
     "excalidraw",
     "document",
     "text-polishing",
+    "travel-reimbursement",
+    "invoice",
     "chinese"
   ],
   "categories": [
@@ -32,7 +34,7 @@
   "plugins": [
     {
       "name": "qhy-skills",
-      "description": "QHY multi-skill collection with card, ppt, drawing, document, and Chinese text polishing capabilities",
+      "description": "QHY multi-skill collection with card, ppt, drawing, document, travel reimbursement, and Chinese text polishing capabilities",
       "version": "1.0.0",
       "source": "./"
     }
